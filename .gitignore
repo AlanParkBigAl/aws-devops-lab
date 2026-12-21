@@ -1,0 +1,22 @@
+# Terraform
+*.tfstate*
+.terraform/
+*.tfvars
+!example.tfvars
+tfplan
+
+# Python & Environments
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# OS & local data
+.DS_Store
+*.db
+*.sqlite
+*.csv
+!**/sample_data/*.csv
+raw_billing/
+output/
