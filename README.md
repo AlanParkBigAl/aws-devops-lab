@@ -13,3 +13,4 @@ A small AWS tooling project used to practise DevOps skills: CI pipelines, contai
 
 ## Related work
 Earlier FinOps project: https://github.com/AlanParkBigAl/finops-automation-portfolio
+- Docker: `Dockerfile` builds the tool as a non-root user (`appuser`). Trivy scan: in progress.
