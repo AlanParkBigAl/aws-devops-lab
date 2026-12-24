@@ -8,3 +8,11 @@ pipelines:
           - pip install -r requirements.txt
           - pip install pytest
           - (cd app && python -m pytest -q)
+    - step:
+        name: Build and scan image
+        services:
+          - docker
+        script:
+          - docker build -t aws-devops-lab:ci .
+          - curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh -s -- -b /usr/local/bin v0.77.0
+          - trivy image --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 aws-devops-lab:ci
