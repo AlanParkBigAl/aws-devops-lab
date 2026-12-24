@@ -1,16 +1,21 @@
 # aws-devops-lab
 
-A small AWS tooling project used to practise DevOps skills: CI pipelines, containers, monitoring and runbooks.
+A small AWS tooling project for practising DevOps skills: CI pipelines, containers, scanning, monitoring and runbooks.
 
-## Current status
-- `app/`: Python tool that inventories EC2/S3 resources and checks tag compliance (18 tests).
-- CI: Bitbucket Pipelines runs the tests on every push.
+| Piece | What it shows | Status |
+|---|---|---|
+| [app](app/) | Python tool that inventories EC2/S3 and checks tag compliance (18 tests) | Done |
+| [CI pipeline](bitbucket-pipelines.yml) | Bitbucket Pipelines runs tests, builds the image and scans it with Trivy | Done |
+| [docker](docker/) | Non-root container image, Trivy triage, pipeline gate | Done |
+| CloudWatch + SNS (Terraform) | Alarm and email notification | Planned |
+| Runbooks | Step-by-step operational procedures | Planned |
 
-![Green pipeline](docs/bitbucket-pipeline-green.png)
+The tool in `app/` was first written for my [FinOps portfolio](https://github.com/AlanParkBigAl/finops-automation-portfolio). This repo is about how it is built, tested, containerised and run.
+
+## Pipeline
+
+![Pipeline with Trivy](docs/bitbucket-pipeline-trivy-green.png)
 
 ## Run the tests locally
-    cd app && python -m pytest -q
 
-## Related work
-Earlier FinOps project: https://github.com/AlanParkBigAl/finops-automation-portfolio
-- Docker: `Dockerfile` builds the tool as a non-root user (`appuser`). Trivy scan: in progress.
+    cd app && python -m pytest -q
