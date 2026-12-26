@@ -8,7 +8,7 @@ A small AWS tooling project for practising DevOps skills: CI pipelines, containe
 | [CI pipeline](bitbucket-pipelines.yml) | Bitbucket Pipelines runs tests, builds the image and scans it with Trivy | Done |
 | [docker](docker/) | Non-root container image, Trivy triage, pipeline gate | Done |
 | [terraform](terraform/) | Log metric filter, CloudWatch alarm and SNS email, with a real incident timeline | Done |
-| [runbooks](runbooks/) | CloudWatch alarm response (2 of 3 planned) | In progress |
+| [runbooks](runbooks/) | CloudWatch alarm response (3 of 3 planned) | In progress |
 
 The tool in `app/` was first written for my [FinOps portfolio](https://github.com/AlanParkBigAl/finops-automation-portfolio). This repo is about how it is built, tested, containerised and run.
 
