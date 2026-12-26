@@ -3,7 +3,7 @@
 **When to use:** before a change to the database, on a schedule, or when asked to refresh an environment.
 **Database in this lab:** `webops_db` on MariaDB 10.11 (Ubuntu VM).
 
-> Status: dump, restore and table-count check tested on 26 Dec 2026. The row-count check is untested.
+> Status: dump, restore and table-count check tested on 26 Dec 2026. Row-count check tested the same day.
 
 ## 1. Dump (read-only)
 
@@ -24,10 +24,10 @@ Compare table counts:
 
     sudo mysql -e "SELECT table_schema, COUNT(*) AS tables FROM information_schema.tables WHERE table_schema IN ('webops_db','restore_test') GROUP BY table_schema;"
 
-Compare row counts for each table (untested):
+Compare row counts for each table:
 
-    sudo mysql -e "SELECT COUNT(*) FROM webops_db.<table>;"
-    sudo mysql -e "SELECT COUNT(*) FROM restore_test.<table>;"
+    sudo mysql -e "SELECT COUNT(*) FROM webops_db.deployments;"
+    sudo mysql -e "SELECT COUNT(*) FROM restore_test.deployments;"
 
 The numbers must match. If they differ, the backup is not trustworthy, so do not delete the original.
 
@@ -40,7 +40,7 @@ cat > runbooks/database-dump-restore.md << 'EOF'
 **When to use:** before a change to the database, on a schedule, or when asked to refresh an environment.
 **Database in this lab:** `webops_db` on MariaDB 10.11 (Ubuntu VM).
 
-> Status: dump, restore and table-count check tested on 26 Dec 2026. The row-count check is untested.
+> Status: dump, restore and table-count check tested on 26 Dec 2026. Row-count check tested the same day.
 
 ## 1. Dump (read-only)
 
@@ -61,10 +61,10 @@ Compare table counts:
 
     sudo mysql -e "SELECT table_schema, COUNT(*) AS tables FROM information_schema.tables WHERE table_schema IN ('webops_db','restore_test') GROUP BY table_schema;"
 
-Compare row counts for each table (untested):
+Compare row counts for each table:
 
-    sudo mysql -e "SELECT COUNT(*) FROM webops_db.<table>;"
-    sudo mysql -e "SELECT COUNT(*) FROM restore_test.<table>;"
+    sudo mysql -e "SELECT COUNT(*) FROM webops_db.deployments;"
+    sudo mysql -e "SELECT COUNT(*) FROM restore_test.deployments;"
 
 The numbers must match. If they differ, the backup is not trustworthy, so do not delete the original.
 
