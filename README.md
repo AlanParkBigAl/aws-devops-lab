@@ -5,7 +5,7 @@ A small AWS tooling project for practising DevOps skills: CI pipelines, containe
 | Piece | What it shows | Status |
 |---|---|---|
 | [app](app/) | Python tool that inventories EC2/S3 and checks tag compliance (18 tests) | Done |
-| [CI pipeline](bitbucket-pipelines.yml) | Bitbucket Pipelines runs tests, builds the image and scans it with Trivy | Done |
+| [CI pipeline](bitbucket-pipelines.yml) | Bitbucket Pipelines runs tests, lints CloudFormation, builds the image and scans it with Trivy | Done |
 | [docker](docker/) | Non-root container image, Trivy triage, pipeline gate | Done |
 | [terraform](terraform/) | Log metric filter, CloudWatch alarm and SNS email, with a real incident timeline | Done |
 | [cloudformation](cloudformation/) | The same alarm as a CloudFormation stack, tested end to end | Done |
@@ -23,6 +23,9 @@ Test on 29 Dec (AEST): ERROR line counted in the 22:40 minute, ALARM at 22:41, O
 
 ![CloudFormation validate denied](docs/cfn-access-denied.png)
 *Problem: `AccessDenied` on ValidateTemplate. Cause: `finops-deploy` had no CloudFormation permissions. Fix: attached a new policy, with stack actions limited to `aws-devops-lab-*`, and re-ran validation.*
+
+![Pipeline with CloudFormation lint](docs/pipeline-cfn-lint.png)
+*The pipeline lints the template on each push to `main`.*
 
 ## Pipeline
 
