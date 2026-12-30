@@ -9,6 +9,11 @@ pipelines:
           - pip install pytest
           - (cd app && python -m pytest -q)
     - step:
+        name: Lint CloudFormation
+        script:
+          - pip install cfn-lint==1.64.0
+          - cfn-lint cloudformation/alarm.yaml
+    - step:
         name: Build and scan image
         services:
           - docker
