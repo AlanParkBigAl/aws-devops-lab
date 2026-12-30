@@ -1,0 +1,47 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Error alarm, rebuilt from my Terraform
+Parameters:
+  AlertEmail:
+    Type: String
+Resources:
+  AppLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws-devops-lab/app-cfn
+      RetentionInDays: 1
+  AlertTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: aws-devops-lab-alerts-cfn
+  EmailSubscription:
+    Type: AWS::SNS::Subscription
+    Properties:
+      TopicArn: !Ref AlertTopic
+      Protocol: email
+      Endpoint: !Ref  AlertEmail  
+  ErrorMetricFilter:
+    Type: AWS::Logs::MetricFilter
+    Properties:
+      LogGroupName: !Ref AppLogGroup
+      FilterPattern: ERROR
+      MetricTransformations:
+        - MetricName: ErrorCount
+          MetricNamespace: AwsDevopsLab-cfn
+          MetricValue: "1"
+  ErrorAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: aws-devops-lab-app-errors-cfn
+      AlarmDescription: Application logged one or more ERROR lines.
+      Namespace: AwsDevopsLab-cfn
+      MetricName: ErrorCount
+      Statistic: Sum
+      Period: 60
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref AlertTopic
+      OKActions:
+        - !Ref AlertTopic 
