@@ -10,6 +10,9 @@ A small AWS tooling project for practising DevOps skills: CI pipelines, containe
 | [terraform](terraform/) | Log metric filter, CloudWatch alarm and SNS email, with a real incident timeline | Done |
 | [cloudformation](cloudformation/) | The same alarm as a CloudFormation stack, tested end to end | Done |
 | [runbooks](runbooks/) | CloudWatch alarm response, container scan triage, database dump and restore | Done |
+| [k8s](k8s) | Local kind cluster: self-healing, rollback and Service troubleshooting (nginx, practice only) | Done |
+
+The Kubernetes practice in k8s/ uses nginx, not the inventory tool.
 
 The tool in `app/` was first written for my [FinOps portfolio](https://github.com/AlanParkBigAl/finops-automation-portfolio). This repo is about how it is built, tested, containerised and run.
 
